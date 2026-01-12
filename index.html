@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Guide to Faceit Stats</title>
+    <meta name="description" content="Master your gameplay with Faceit Stats. Learn how to track ELO, K/D, and match history using FaceitFinder.io to improve your competitive performance.">
+    
+    <!-- FAVICON LINK -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.png" type="image/png">
+    
+    <style>
+        /* --- Base Settings --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body {
+            background-color: #1a1a1a; 
+            color: #e0e0e0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        
+        /* --- COLOR SETTINGS (Purple Theme) --- */
+        :root { 
+            --main-color: #6D02DA; /* Purple Color */
+            --hover-color: #5200a3; 
+        }
+
+        /* --- Header Section --- */
+        header {
+            background-color: #262626;
+            padding: 15px 0;
+            border-bottom: 3px solid var(--main-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* LOGO SETTINGS */
+        .logo-img {
+            max-height: 50px; 
+            width: auto;
+            display: block;
+            background-color: var(--main-color); 
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            box-shadow: 0 0 10px rgba(109, 2, 218, 0.5); 
+        }
+
+        .nav-links a {
+            color: #cccccc;
+            margin-left: 20px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover { color: var(--main-color); }
+
+        /* --- Tool Simulation Section (Clickable Search Bar) --- */
+        .tool-section {
+            background-color: #212121;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .search-link-wrapper {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .search-box {
+            max-width: 700px;
+            margin: 25px auto;
+            display: flex;
+            box-shadow: 0 0 15px rgba(109, 2, 218, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .search-link-wrapper:hover .search-box {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(109, 2, 218, 0.4);
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #333;
+            background: #121212;
+            color: #fff;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+            font-size: 16px;
+            cursor: pointer;
+            pointer-events: none; 
+        }
+        
+        .search-btn {
+            padding: 15px 30px;
+            background: var(--main-color);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        /* --- Main Content (Article) --- */
+        .content-wrapper {
+            background-color: #1a1a1a;
+            padding: 40px 0;
+            flex: 1;
+        }
+
+        .article-box {
+            background-color: #212121;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            max-width: 900px;
+            margin: 0 auto;
+            border-top: 3px solid var(--main-color);
+        }
+
+        /* Typography */
+        h1 { color: #fff; font-size: 28px; margin-bottom: 20px; border-bottom: 1px solid #444; padding-bottom: 10px; }
+        h2 { color: var(--main-color); font-size: 22px; margin-top: 30px; margin-bottom: 15px; }
+        h3 { color: #fff; font-size: 18px; margin-top: 20px; margin-bottom: 10px; }
+        p { margin-bottom: 15px; color: #b0b0b0; font-size: 16px; }
+        ul, ol { margin-left: 20px; margin-bottom: 20px; color: #b0b0b0; }
+        li { margin-bottom: 8px; }
+
+        /* Links inside article */
+        .article-box a {
+            color: var(--main-color);
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        .article-box a:hover { color: #fff; background-color: var(--main-color); text-decoration: none; padding: 0 3px; border-radius: 3px; }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #0f0f0f;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid #333;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .search-box { flex-direction: column; }
+            .search-input { border-radius: 4px; margin-bottom: 10px; }
+            .search-btn { border-radius: 4px; width: 100%; }
+            .article-box { padding: 20px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER with LOGO -->
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <!-- Logo -->
+                <a href="#">
+                    <img src="logo.png" alt="Faceit Finder Logo" class="logo-img">
+                </a>
+                
+                <div class="nav-links">
+                    <a href="https://faceitfinder.io/" target="_blank">Check Stats</a>
+                    <a href="https://faceitfinder.io/" target="_blank">Matches</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CLICKABLE SEARCH BAR -->
+    <div class="tool-section">
+        <div class="container">
+            <h2 style="color:white; margin-top:0;">Check Faceit Stats</h2>
+            
+            <a href="https://faceitfinder.io/" target="_blank" class="search-link-wrapper">
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Paste Steam URL, Steam ID or Faceit Name..." readonly>
+                    <button class="search-btn">SEARCH</button>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- MAIN ARTICLE CONTENT -->
+    <div class="content-wrapper">
+        <div class="container">
+            <div class="article-box">
+                
+                <!-- CONTENT STARTS HERE -->
+                <h1>Complete Guide to Faceit Stats</h1>
+
+                <!-- LINK 1: First Paragraph -->
+                <p>
+                    In the competitive gaming world, understanding your performance and analyzing opponents is crucial for improvement. One of the most popular tools for tracking competitive stats in games like CS2 is 
+                    <a href="https://faceitfinder.io/" target="_blank">Faceit Stats</a>. 
+                    This platform allows players to monitor their gameplay metrics, compare performance, and make informed decisions to enhance their gaming skills.
+                </p>
+                
+                <h2>What Are Faceit Stats?</h2>
+                <p>
+                    Faceit Stats refer to the detailed analytics of a player's performance on the FACEIT platform. These stats include several important metrics such as:
+                </p>
+                <ul>
+                    <li><strong>ELO Rating:</strong> Measures a player's overall skill level in competitive matches.</li>
+                    <li><strong>Kill/Death Ratio (K/D):</strong> Tracks the number of kills compared to deaths in matches.</li>
+                    <li><strong>Headshot Percentage:</strong> Calculates the accuracy of headshots.</li>
+                    <li><strong>Win/Loss Record:</strong> Shows recent match outcomes.</li>
+                    <li><strong>Match History:</strong> Displays detailed stats for past games and performances.</li>
+                </ul>
+        
+                <h2>Why Faceit Stats Are Important</h2>
+                <p>
+                    Keeping track of Faceit Stats provides several advantages for gamers:
+                </p>
+                <ul>
+                    <li><strong>Self-Improvement:</strong> Identify strengths and weaknesses to focus your training.</li>
+                    <li><strong>Opponent Analysis:</strong> Scout opponents to plan better strategies.</li>
+                    <li><strong>Team Selection:</strong> Assess potential teammates’ skills for balanced team composition.</li>
+                    <li><strong>Smurf Detection:</strong> Detect unusual performance patterns that may indicate smurf accounts.</li>
+                </ul>
+        
+                <h2>How to Access Faceit Stats</h2>
+                <p>Using these tools is simple. Typically, the process involves:</p>
+                <ul>
+                    <li>Visiting the official tracking website.</li>
+                    <li>Entering the player’s Steam ID, Steam profile URL, or nickname in the search bar.</li>
+                    <li>Viewing the comprehensive performance data, including ELO rating, K/D ratio, and match history.</li>
+                    <li>Using this information to analyze your own gameplay or scout other players.</li>
+                </ul>
+        
+                <h2>Benefits of Using Faceit Stats</h2>
+                <p>Accessing detailed stats gives players a competitive edge by:</p>
+                <ul>
+                    <li>Tracking personal progress over time.</li>
+                    <li>Making data-driven decisions for gameplay improvement.</li>
+                    <li>Enhancing team coordination and strategy planning.</li>
+                    <li>Understanding the meta and competitive landscape more clearly.</li>
+                </ul>
+        
+                <h2>Conclusion</h2>
+                <!-- LINK 2: Last Paragraph -->
+                <p>
+                    For any competitive gamer, having access to accurate data is an invaluable tool. They provide actionable insights that can significantly improve gameplay, team performance, and strategic planning. Whether you are looking to climb the ranks, analyze opponents, or refine your skills, 
+                    <a href="https://faceitfinder.io/" target="_blank">Faceit Stats</a> offers the essential analytics needed for success in competitive gaming.
+                </p>
+                <!-- CONTENT ENDS HERE -->
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Faceit Stats Guide. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
